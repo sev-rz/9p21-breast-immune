@@ -99,5 +99,4 @@ dates and checksums are in `metadata/`; where the files sit on the laptop and on
 
 All data are public (TCGA PanCanAtlas via the GDC, cBioPortal, METABRIC, CCLE);
 sources and access dates are in `metadata/`. Thorsson et al. 2018 (Immunity)
-provides the leukocyte fraction. An AI assistant helped with data processing,
-analysis and drafting; the authors are responsible for the interpretation.
+provides the leukocyte fraction.
