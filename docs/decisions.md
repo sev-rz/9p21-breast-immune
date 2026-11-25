@@ -8,5 +8,10 @@
   count is now `NPERM` (default 1000, unchanged); results are not affected.
 - 2026-11-26: the report is kept as a PDF as well as Quarto. PDFs live in their own folder, `reports/pdf/`
   (`pixi run report-pdf` writes `9p21-report.pdf` there; the submitted report is stored beside it).
-  Added a `typst` PDF format to `reports/9p21-report.qmd`. Not yet rendered here: the Quarto report needs the
+  Added a LaTeX `pdf` format (engine: tectonic) to `reports/9p21-report.qmd`. Not yet rendered here: the Quarto report needs the
   full pipeline results (`pixi run reproduce`), which are not on this laptop.
+- 2026-11-26: the committed `reports/pdf/9p21-report.pdf` was rendered from the five older result tables
+  (x1a_shapley, x14_robust, x8_percancer_9p, x5_scan, x2b_rivals) copied from the earlier analysis package, plus the new
+  x20-x24 tables. Its numbers match the submitted report (915 tumours, R2 0.67, 9p21.3 effect 0.06, rank 104 of 756).
+  `pixi run reproduce` replaces it with a PDF built entirely from a fresh run. The band-expression and whole-arm scripts
+  (x20-x24, R) and `scripts/download_expression.py` are now Snakemake rules; R and tectonic (LaTeX) were added to pixi.

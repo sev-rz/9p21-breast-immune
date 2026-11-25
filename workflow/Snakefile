@@ -187,12 +187,110 @@ rule x05_robust:
         "python scripts/x05_robust.py"
 
 
-ANALYSIS = res(X01 + X02 + X03 + X04) + [
-    "results/x4b_classes_pos.csv",
-    "results/x6b_arm_pan.csv",
-    "results/x5b_joint_loss_gain.csv",
-    "results/x14_robust.csv",
+EXPR = [
+    f"{RAW}/brca_rna_rsem.txt",
+    f"{RAW}/brca_cna_gistic.txt",
+    f"{RAW}/c1.all.v2024.1.Hs.symbols.gmt",
 ]
+BAND_TAGS = ["x22_rho05", "x22_rho03"]
+X21 = [f"results/x21_band_tests_{t}.csv" for t in ["x20"] + BAND_TAGS]
+X22 = [f"results/{t}_band_{k}.csv" for t in BAND_TAGS for k in ("nes", "sizes")]
+X23 = [
+    f"results/x23_{k}_{t}.csv"
+    for t in BAND_TAGS
+    for k in ("cn_plus_expr", "9p21_tiers")
+]
+
+
+rule download_expression:
+    """Breast RNA and copy-number tables (cBioPortal DataHub) and the MSigDB C1 band gene sets."""
+    input:
+        "metadata/checksums.sha256",
+    output:
+        EXPR,
+    log:
+        "results/logs/download_expression.log",
+    shell:
+        "python scripts/download_expression.py > {log} 2>&1"
+
+
+rule x20_band_scores:
+    """One expression score per tumour and chromosome band (rewrite of base5)."""
+    input:
+        EXPR,
+    output:
+        "results/x20_band_nes.csv",
+        "results/x20_band_es.csv",
+        "results/x20_band_sizes.csv",
+    shell:
+        "Rscript scripts/x20_band_scores.R"
+
+
+rule x22_band_scores_clean:
+    """Band scores again, with genes that follow immune content removed first."""
+    input:
+        EXPR,
+        "scripts/x20_band_scores.R",
+    output:
+        X22,
+    shell:
+        "Rscript scripts/x22_band_scores_clean.R"
+
+
+rule x21_band_tests:
+    """Band scores against leukocyte fraction (all genes, and immune genes removed)."""
+    input:
+        RAW_GDC,
+        RAW_CBP,
+        EXPR,
+        "results/x20_band_nes.csv",
+        "results/x20_band_sizes.csv",
+        X22,
+    output:
+        X21,
+    shell:
+        "for t in x20 x22_rho05 x22_rho03; do TAG=$t Rscript scripts/x21_band_tests.R || exit 1; done"
+
+
+rule x23_cn_plus_expression:
+    """Does a band's expression add to its copy-number call?"""
+    input:
+        RAW_GDC,
+        RAW_CBP,
+        EXPR,
+        X22,
+    output:
+        X23,
+    shell:
+        "for t in x22_rho05 x22_rho03; do TAG=$t Rscript scripts/x23_cn_plus_expression.R || exit 1; done"
+
+
+rule x24_arm_tests:
+    """Whole-arm gain and loss of every arm against leukocyte fraction."""
+    input:
+        RAW_GDC,
+        RAW_CBP,
+        EXPR,
+    output:
+        "results/x24_arm_scan.csv",
+    shell:
+        "Rscript scripts/x24_arm_tests.R"
+
+
+ANALYSIS = (
+    res(X01 + X02 + X03 + X04)
+    + [
+        "results/x4b_classes_pos.csv",
+        "results/x6b_arm_pan.csv",
+        "results/x5b_joint_loss_gain.csv",
+        "results/x14_robust.csv",
+        "results/x20_band_nes.csv",
+        "results/x24_arm_scan.csv",
+    ]
+    + X21
+    + X22
+    + X23
+)
 
 
 rule report_assets:

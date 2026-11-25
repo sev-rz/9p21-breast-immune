@@ -9,10 +9,18 @@ format:
     toc: true
     code-fold: true
     code-tools: true
-  typst:
-    # PDF copy of the report (kept in reports/pdf/). Code is hidden in the PDF.
+  pdf:
+    # LaTeX PDF copy of the report (kept in reports/pdf/). Code is hidden in the PDF.
+    documentclass: article
+    pdf-engine: tectonic
     toc: true
+    number-sections: false
     echo: false
+    geometry:
+      - margin=1in
+    colorlinks: true
+    fig-pos: H
+    tbl-colwidths: auto
 execute:
   warning: false
 bibliography: references.bib
@@ -50,7 +58,8 @@ for. The leukocyte fraction (DNA methylation based) is the immune outcome
 ## Data
 
 TCGA PanCanAtlas files from the GDC and subtype labels from cBioPortal, listed with
-checksums in `metadata/`. Every number below is read from `results/*.csv` when this
+checksums in `metadata/`. The broader check also uses breast RNA and gene-level copy number from
+cBioPortal DataHub and the MSigDB C1 chromosome-band gene sets. Every number below is read from `results/*.csv` when this
 page renders.
 
 ## Results
@@ -103,6 +112,88 @@ riv.round(4)
 **Positive controls.** In the cancers where loss is expected to lower immune share
 (`{python} ', '.join(pos.ct)`), the same model finds effects of
 `{python} ', '.join(f"{b:.2f}" for b in pos.b3)` logit units respectively.
+
+## A broader check: whole arms and band expression
+
+The 9p21.3 result is a null, so we asked whether any chromosome arm is linked to the
+leukocyte fraction once purity, subtype and damage elsewhere in the genome are accounted
+for. Arm level is the share of the arm's genes with a gain call (or a loss call). The
+damage control leaves out the whole tested arm, so the arm cannot explain itself. Effects
+below are per +10 points of arm share, on the logit scale.
+
+```{python}
+#| label: arms-setup
+#| include: false
+arms = pd.read_csv(R + 'x24_arm_scan.csv')
+def arm_row(a, d): return arms[(arms.arm == a) & (arms.dir == d)].iloc[0]
+g1, l16, l9 = arm_row('chr1q', 'gain'), arm_row('chr16q', 'loss'), arm_row('chr9p', 'loss')
+rank_of = lambda r: int((arms.p <= r.p).sum())
+b_all = pd.read_csv(R + 'x21_band_tests_x20.csv')
+b_clean = pd.read_csv(R + 'x21_band_tests_x22_rho05.csv')
+b_cn = pd.read_csv(R + 'x23_cn_plus_expr_x22_rho05.csv')
+tiers = pd.read_csv(R + 'x23_9p21_tiers_x22_rho05.csv').set_index('term')
+```
+
+**1q gain is the one arm effect that holds.** Of `{python} len(arms)` arm tests (gain and
+loss for every arm), 1q gain ranks `{python} rank_of(g1)` by p-value. Its adjusted effect is
+`{python} f"{g1.adj:.3f}"` (95% interval `{python} f"{g1.lo:.3f}"` to `{python} f"{g1.hi:.3f}"`,
+FDR `{python} f"{g1.fdr:.3f}"`), and it is the only test with an FDR below 0.05
+(`{python} int((arms.fdr < .05).sum())` in total). A tumour with the whole arm gained sits about
+`{python} f"{abs(g1.adj) * 10:.2f}"` logit units lower than one with none of it gained
+(@fig-arms).
+
+```{python}
+#| label: fig-arms
+#| fig-cap: "Every chromosome arm, gain and loss: adjusted effect on the logit leukocyte fraction per +10 points of arm share against its p-value. The dashed line marks FDR 0.05."
+#| fig-alt: "Scatter plot of 82 points. 1q gain sits alone at the top left, far above all other points. 9p loss and 16q loss sit near the centre with large p-values."
+fig, ax = plt.subplots(figsize=(5.5, 3.4))
+ax.scatter(arms.adj, -np.log10(arms.p), s=14, color='#bbbbbb')
+for r, name, c in [(g1, '1q gain', '#e45756'), (l9, '9p loss', '#4c78a8'), (l16, '16q loss', '#54a24b')]:
+    ax.scatter([r.adj], [-np.log10(r.p)], s=36, color=c); ax.annotate(name, (r.adj, -np.log10(r.p)), textcoords='offset points', xytext=(6, 4), fontsize=8)
+sig = arms[arms.fdr < .05]
+if len(sig): ax.axhline(-np.log10(sig.p.max()), color='grey', ls='--', lw=.8)
+ax.axvline(0, color='k', lw=.6); ax.set_xlabel('Adjusted effect per +10 points of arm share'); ax.set_ylabel('-log10 p')
+fig.tight_layout(); plt.show()
+```
+
+**9p loss and 16q loss do nothing.** 9p loss has an effect of `{python} f"{l9.adj:.3f}"`
+(`{python} f"{l9.lo:.3f}"` to `{python} f"{l9.hi:.3f}"`, rank `{python} rank_of(l9)`), and 16q loss,
+which often comes with 1q gain, has `{python} f"{l16.adj:.3f}"` (`{python} f"{l16.lo:.3f}"` to
+`{python} f"{l16.hi:.3f}"`, rank `{python} rank_of(l16)`). Neither shows an effect once purity, subtype and damage elsewhere are accounted for.
+
+**Band expression scores need care.** We also gave every tumour an expression score for each
+chromosome band (MSigDB C1 gene sets; a rewrite of the BASE method). The score follows copy
+number: the median correlation with the band's copy-number call is
+`{python} f"{b_cn.cor_cn_expr.median():.2f}"`. But with all genes, `{python} int((b_all.adj_fdr < .05).sum())`
+of `{python} len(b_all)` bands were linked to the leukocyte fraction after adjustment, and the top
+bands were the ones that hold immune genes (CD1, FCGR, CD4, LAG3, CXCL9/10/11, HLA-DR). Immune
+cells change those genes' RNA. After removing genes that follow a pan-immune RNA axis (chosen
+from RNA only, never from the outcome), `{python} int((b_clean.adj_fdr < .05).sum())` of
+`{python} len(b_clean)` bands remain.
+
+**The 1q signal lives in the DNA call, not in expression.** Adding the band's expression to its
+copy-number call raises R² by a median of `{python} f"{b_cn.r2_gain_from_expr.median():.4f}"`
+(@tbl-bands).
+
+```{python}
+#| label: tbl-bands
+#| tbl-cap: "Effect on the logit leukocyte fraction of one SD of band copy number and of band expression (immune-following genes removed), with both in one model and 95% intervals."
+sel = b_cn[b_cn.band.isin(['chr9p21'] + [f'chr1q{x}' for x in (21, 22, 23, 24, 25, 31, 32, 41, 42, 43, 44)])].copy()
+f = lambda e, lo, hi: [f"{a:.3f} ({b:.3f} to {c:.3f})" for a, b, c in zip(e, lo, hi)]
+pd.DataFrame({'band': sel.band.values, 'copy number': f(sel.cn_in_both, sel.cn_in_both_lo, sel.cn_in_both_hi),
+              'expression': f(sel.expr_in_both, sel.expr_in_both_lo, sel.expr_in_both_hi)}).set_index('band')
+```
+
+**Functional loss of 9p21.3 does not make tumours colder either.** Tumours with CDKN2A loss and low
+chr9p21 expression (`{python} int(tiers.loc['adjusted functional', 'n'])` tumours) sit at
+`{python} f"{tiers.loc['adjusted functional', 'est']:.3f}"` (`{python} f"{tiers.loc['adjusted functional', 'lo']:.3f}"`
+to `{python} f"{tiers.loc['adjusted functional', 'hi']:.3f}"`) against tumours without loss, and
+deep CDKN2A loss (`{python} int(tiers.loc['adjusted deep (CDKN2A -2)', 'n'])` tumours) at
+`{python} f"{tiers.loc['adjusted deep (CDKN2A -2)', 'est']:.3f}"`. Both lean slightly warmer, not colder.
+
+These are associations in observed data. Purity may sit on the causal path from copy number to
+immune content, so the purity-adjusted numbers are a lower bound on the total effect. The tumours
+here (those with RNA, copy number, purity and subtype) are not the same set as the 915 above.
 
 ## Reproducibility
 

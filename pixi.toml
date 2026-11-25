@@ -25,6 +25,9 @@ jupyterlab = ">=4"
 ipykernel = ">=7"
 papermill = ">=2.6"
 pyyaml = ">=6.0.3,<7"
+r-base = ">=4.5.3,<4.6"
+"r-data.table" = ">=1.18.6.1,<2"
+tectonic = ">=0.17.0,<0.18"
 
 [tasks]
 check = { cmd = "python --version && snakemake --version", description = "Check that the tools work" }
@@ -32,7 +35,7 @@ download = { cmd = "snakemake --cores 1 download_gdc download_cbioportal", descr
 run-snakemake = { cmd = "snakemake --cores 4", description = "Run the whole pipeline with Snakemake" }
 dag = { cmd = "mkdir -p results && snakemake --dag | dot -Tpdf > results/dag.pdf", description = "Draw the workflow graph (results/dag.pdf)" }
 lint = { cmd = "snakefmt --check workflow/Snakefile", description = "Check Snakefile formatting" }
-report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report (HTML and PDF)" }
+report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report (HTML and LaTeX PDF)" }
 report-pdf = { cmd = "mkdir -p reports/pdf && mv reports/9p21-report.pdf reports/pdf/9p21-report.pdf", depends-on = ["report"], description = "Put the PDF of the report in reports/pdf/" }
 # `reproduce` rebuilds every result from the raw data with one command.
 reproduce = [{ task = "report-pdf" }]

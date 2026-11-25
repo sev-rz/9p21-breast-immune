@@ -67,3 +67,8 @@ print(round(r, 3))
 deep <- cmm["CDKN2A", ] <= -2
 f2 <- ols(d$y, cbind(deep = as.numeric(deep), shallow = as.numeric(loss & !deep), C)); cat("\nCDKN2A deep (n=", sum(deep), ") and shallow (n=", sum(loss & !deep), ") versus none, adjusted\n", sep = "")
 print(round(rbind(deep = coef1(f2, 2), shallow = coef1(f2, 3)), 3))
+
+tiers <- data.table(term = c("raw passive", "raw functional", "adjusted passive", "adjusted functional", "adjusted deep (CDKN2A -2)", "adjusted shallow (CDKN2A -1)"),
+                    n = c(sum(grp == levels(grp)[2]), sum(grp == levels(grp)[3]), sum(grp == levels(grp)[2]), sum(grp == levels(grp)[3]), sum(deep), sum(loss & !deep)),
+                    as.data.table(rbind(coef1(f0, 2), coef1(f0, 3), coef1(f1, 2), coef1(f1, 3), coef1(f2, 2), coef1(f2, 3))))
+fwrite(tiers, sprintf("results/x23_9p21_tiers_%s.csv", tag))
