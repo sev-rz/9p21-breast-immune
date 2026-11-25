@@ -18,7 +18,8 @@ one <- function(d, term, covs) {                       # effect of one SD of the
 }
 
 # ---- tumours with everything ----
-nes <- fread("results/x20_band_nes.csv"); sizes <- fread("results/x20_band_sizes.csv")
+tag <- Sys.getenv("TAG", "x20")                         # which score file to test: x20 (all genes) or x22_* (immune genes removed)
+nes <- fread(sprintf("results/%s_band_nes.csv", tag)); sizes <- fread(sprintf("results/%s_band_sizes.csv", tag))
 lf <- fread("data/raw/leuk.tsv", header = FALSE, col.names = c("ct", "bc", "LF"))[ct == "BRCA"]
 lf[, key := substr(bc, 1, 15)]; lf <- lf[grepl("-01$", key)][!duplicated(key)]
 pu <- fread("data/raw/mastercalls.txt")[, .(key = substr(array, 1, 15), purity)][!duplicated(key)]
@@ -53,7 +54,7 @@ res <- rbindlist(lapply(bands, function(b) {
              adj = r3["est"], adj_lo = r3["lo"], adj_hi = r3["hi"], adj_p = r3["p"], raw_p = r0["p"])
 }))
 res[, `:=`(adj_fdr = p.adjust(adj_p, "BH"), raw_fdr = p.adjust(raw_p, "BH"))]
-fwrite(res, "results/x21_band_tests.csv")
+fwrite(res, sprintf("results/x21_band_tests_%s.csv", tag))
 
 cat("\nHow much of the score is just purity? (Spearman, all bands)\n"); print(summary(res$rho_purity))
 cat("\nDoes band copy number move band expression? (Spearman of score vs mean CN call)\n"); print(summary(res$rho_cn))
