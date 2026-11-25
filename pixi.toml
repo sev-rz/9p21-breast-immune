@@ -32,6 +32,7 @@ download = { cmd = "snakemake --cores 1 download_gdc download_cbioportal", descr
 run-snakemake = { cmd = "snakemake --cores 4", description = "Run the whole pipeline with Snakemake" }
 dag = { cmd = "mkdir -p results && snakemake --dag | dot -Tpdf > results/dag.pdf", description = "Draw the workflow graph (results/dag.pdf)" }
 lint = { cmd = "snakefmt --check workflow/Snakefile", description = "Check Snakefile formatting" }
-report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report" }
+report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report (HTML and PDF)" }
+report-pdf = { cmd = "mkdir -p reports/pdf && mv reports/9p21-report.pdf reports/pdf/9p21-report.pdf", depends-on = ["report"], description = "Put the PDF of the report in reports/pdf/" }
 # `reproduce` rebuilds every result from the raw data with one command.
-reproduce = [{ task = "report" }]
+reproduce = [{ task = "report-pdf" }]

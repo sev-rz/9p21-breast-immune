@@ -9,6 +9,10 @@ format:
     toc: true
     code-fold: true
     code-tools: true
+  typst:
+    # PDF copy of the report (kept in reports/pdf/). Code is hidden in the PDF.
+    toc: true
+    echo: false
 execute:
   warning: false
 bibliography: references.bib
