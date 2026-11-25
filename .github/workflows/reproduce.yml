@@ -28,8 +28,10 @@ jobs:
       - name: Rebuild every result from raw data
         run: pixi run reproduce
 
+      # The PDF in reports/pdf/ is left out: a rebuilt PDF always differs in bytes (it carries the render date).
+      # It is kept in the artifact below, so the freshly built PDF can be compared with the committed one.
       - name: Committed files must not change when the analysis runs
-        run: git status --porcelain && git diff --exit-code
+        run: git status --porcelain && git diff --exit-code -- . ':(exclude)reports/pdf'
 
       - name: Keep the results for 7 days
         if: always()
@@ -39,6 +41,8 @@ jobs:
           path: |
             results/
             report/
+            reports/*.html
+            reports/pdf/
           if-no-files-found: ignore
           retention-days: 7
 
