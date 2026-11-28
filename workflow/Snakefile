@@ -223,7 +223,7 @@ rule x20_band_scores:
         "results/x20_band_es.csv",
         "results/x20_band_sizes.csv",
     shell:
-        "Rscript scripts/x20_band_scores.R"
+        "Rscript --vanilla scripts/x20_band_scores.R"
 
 
 rule x22_band_scores_clean:
@@ -234,7 +234,7 @@ rule x22_band_scores_clean:
     output:
         X22,
     shell:
-        "Rscript scripts/x22_band_scores_clean.R"
+        "Rscript --vanilla scripts/x22_band_scores_clean.R"
 
 
 rule x21_band_tests:
@@ -249,7 +249,7 @@ rule x21_band_tests:
     output:
         X21,
     shell:
-        "for t in x20 x22_rho05 x22_rho03; do TAG=$t Rscript scripts/x21_band_tests.R || exit 1; done"
+        "for t in x20 x22_rho05 x22_rho03; do TAG=$t Rscript --vanilla scripts/x21_band_tests.R || exit 1; done"
 
 
 rule x23_cn_plus_expression:
@@ -262,7 +262,7 @@ rule x23_cn_plus_expression:
     output:
         X23,
     shell:
-        "for t in x22_rho05 x22_rho03; do TAG=$t Rscript scripts/x23_cn_plus_expression.R || exit 1; done"
+        "for t in x22_rho05 x22_rho03; do TAG=$t Rscript --vanilla scripts/x23_cn_plus_expression.R || exit 1; done"
 
 
 rule x24_arm_tests:
@@ -274,7 +274,7 @@ rule x24_arm_tests:
     output:
         "results/x24_arm_scan.csv",
     shell:
-        "Rscript scripts/x24_arm_tests.R"
+        "Rscript --vanilla scripts/x24_arm_tests.R"
 
 
 ANALYSIS = (
