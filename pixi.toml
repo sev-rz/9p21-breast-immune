@@ -6,7 +6,7 @@ description = "Does loss of 9p21.3 make breast tumours immune cold? TCGA PanCanA
 authors = ["Sevinch Rakhmon-Zoda", "Jenna Khanfar"]
 channels = ["conda-forge", "bioconda"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
-version = "0.1.0"
+version = "1.0.0"
 
 [dependencies]
 python = "3.13.*"
