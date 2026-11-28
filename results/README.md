@@ -1,5 +1,3 @@
 # results
 
-Outputs made by the code: figures, tables, logs, QC reports. Everything here
-can be rebuilt with `pixi run reproduce`, so it is not committed to Git.
-Final figures that go into a paper are archived with the release (lesson 12).
+Everything the pipeline writes: result tables (`*.csv`), `figures/`, `tables/`, `numbers.tex`, `logs/`. Rebuilt by `pixi run reproduce`, so not in Git.

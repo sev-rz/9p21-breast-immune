@@ -11,8 +11,8 @@ Where each raw file comes from. Columns: `name`; `source` (provider); `location`
 
 Data were accessed on 16 October 2026. The GDC files are open access and are
 downloaded from `https://api.gdc.cancer.gov/data/<file id>`. The cBioPortal
-studies are read through its public API (`scripts/cbp.py`, `scripts/cbp2.py`,
-`scripts/x04_external.py`).
+studies are read through its public API (`scripts/download_cbioportal.py`,
+`scripts/x04_external.py`) and DataHub (`scripts/download_expression.py`).
 
 Column `cluster_copy` gives the same file's path on the MBZUAI cluster. See `data_locations.md` for the full map of raw and processed data on the laptop and the cluster.
 
