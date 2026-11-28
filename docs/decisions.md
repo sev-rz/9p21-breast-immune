@@ -21,3 +21,5 @@
   Unused tools (jupyterlab, papermill, snakefmt, graphviz) removed from `pixi.toml`.
 - 2026-11-29: `reports/pdf/9p21-report.pdf` replaced by the one built by `pixi run reproduce` in a fresh clone (macOS,
   Apple M5). Every result table matches the earlier copies to within 2e-13; headline numbers unchanged.
+- 2026-11-29: Zenodo sandbox connected after v1.0.0; v1.0.1 (same code) was archived, concept DOI 10.5072/zenodo.651477.
+  The sandbox DOI is in the README only, not in `CITATION.cff`: test DOIs do not resolve, so nobody should cite one.

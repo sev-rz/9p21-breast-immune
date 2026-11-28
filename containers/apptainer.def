@@ -2,7 +2,7 @@
 # Build the Docker image first (see containers/README.md), then on Linux:
 #   apptainer build containers/9p21-breast-immune.sif containers/apptainer.def
 Bootstrap: docker-daemon
-From: 9p21-breast-immune:1.0.0
+From: 9p21-breast-immune:1.0.2
 
 %runscript
     exec /entrypoint.sh "$@"
