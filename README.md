@@ -14,7 +14,7 @@ Authors: Sevinch Rakhmon-Zoda (ORCID [0009-0009-5944-4320](https://orcid.org/000
 
 ## Publication
 
-None. The submitted report is `reports/pdf/Midterm_Project_Report_Sevinch_Jenna.pdf`. The immune outcome comes from Thorsson et al. (2018), *Immunity* 48:812–830, <https://doi.org/10.1016/j.immuni.2018.03.023>.
+None. The code is archived on the Zenodo sandbox, a test service whose DOIs do not resolve at doi.org: [10.5072/zenodo.651477](https://sandbox.zenodo.org/records/651477) (all versions). The submitted report is `reports/pdf/Midterm_Project_Report_Sevinch_Jenna.pdf`. The immune outcome comes from Thorsson et al. (2018), *Immunity* 48:812–830, <https://doi.org/10.1016/j.immuni.2018.03.023>.
 
 ## Reproduce the results
 
@@ -71,7 +71,7 @@ All data are public and none are stored in this repository. `pixi run download` 
 
 Links, access date (2026-10-16) and checksums: `metadata/sources.tsv`, `metadata/checksums.sha256`, `metadata/README.md`.
 
-**Data availability.** Every input is openly available from the sources above. Code, environment and workflow are in this repository (release v1.0.0).
+**Data availability.** Every input is openly available from the sources above. Code, environment and workflow are in this repository (release v1.0.2) and archived on the Zenodo sandbox (10.5072/zenodo.651477).
 
 ## Repository contents
 
