@@ -16,25 +16,20 @@ scipy = ">=1.13"
 statsmodels = ">=0.14"
 scikit-learn = ">=1.5"
 matplotlib = ">=3.9"
-snakemake = ">=9.27.1,<10"
-snakefmt = ">=2.1.0,<3"
-graphviz = ">=14.1.2,<15"
-curl = ">=8"
-quarto = ">=1.9"
-jupyterlab = ">=4"
-ipykernel = ">=7"
-papermill = ">=2.6"
-pyyaml = ">=6.0.3,<7"
-r-base = ">=4.5.3,<4.6"
+snakemake = ">=9.27.1,<10"   # runs the pipeline (workflow/Snakefile)
+curl = ">=8"                 # downloads (the GDC resets Python's own HTTP client)
+r-base = ">=4.5.3,<4.6"      # band and arm scripts (scripts/x2*.R)
 "r-data.table" = ">=1.18.6.1,<2"
-tectonic = ">=0.17.0,<0.18"
+quarto = ">=1.9"             # the report
+ipykernel = ">=7"            # runs the report's Python code
+nbclient = ">=0.10"
+pyyaml = ">=6.0.3,<7"
+tectonic = ">=0.17.0,<0.18"  # LaTeX engine for the PDF report
 
 [tasks]
 check = { cmd = "python --version && snakemake --version", description = "Check that the tools work" }
-download = { cmd = "snakemake --cores 1 download_gdc download_cbioportal", description = "Download the raw data and verify checksums" }
+download = { cmd = "snakemake --cores 1 download_gdc download_cbioportal download_expression", description = "Download the raw data and verify checksums" }
 run-snakemake = { cmd = "snakemake --cores 4", description = "Run the whole pipeline with Snakemake" }
-dag = { cmd = "mkdir -p results && snakemake --dag | dot -Tpdf > results/dag.pdf", description = "Draw the workflow graph (results/dag.pdf)" }
-lint = { cmd = "snakefmt --check workflow/Snakefile", description = "Check Snakefile formatting" }
 report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report (HTML and LaTeX PDF)" }
 report-pdf = { cmd = "mkdir -p reports/pdf && mv reports/9p21-report.pdf reports/pdf/9p21-report.pdf", depends-on = ["report"], description = "Put the PDF of the report in reports/pdf/" }
 # `reproduce` rebuilds every result from the raw data with one command.
