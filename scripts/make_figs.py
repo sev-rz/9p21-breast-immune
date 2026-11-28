@@ -2,7 +2,7 @@ import sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'scri
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from common import *
-R = 'results/'; F = 'report/figures/'
+R = 'results/'; F = 'results/figures/'
 plt.rcParams.update({'font.size': 8, 'axes.titlesize': 8.5, 'axes.labelsize': 8, 'xtick.labelsize': 7.5, 'ytick.labelsize': 7.5, 'legend.fontsize': 7.5, 'font.family': 'DejaVu Sans', 'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42, 'axes.linewidth': 0.7})
 OI = {'blue':'#0072B2','orange':'#E69F00','green':'#009E73','verm':'#D55E00','sky':'#56B4E9','pink':'#CC79A7','yellow':'#F0E442','grey':'#7f7f7f'}
 SUBC = {'LumA':OI['blue'],'LumB':OI['sky'],'Basal':OI['verm'],'Her2':OI['green']}

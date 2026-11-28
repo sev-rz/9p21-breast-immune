@@ -299,11 +299,11 @@ rule report_assets:
         PANC,
         ANALYSIS,
     output:
-        "report/numbers.tex",
-        directory("report/figures"),
-        directory("report/tables"),
+        "results/numbers.tex",
+        directory("results/figures"),
+        directory("results/tables"),
     shell:
-        "mkdir -p report/figures report/tables"
+        "mkdir -p results/figures results/tables"
         " && python scripts/make_figs.py"
         " && python scripts/make_tables.py"
         " && python scripts/make_numbers.py"

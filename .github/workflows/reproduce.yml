@@ -40,7 +40,6 @@ jobs:
           name: results
           path: |
             results/
-            report/
             reports/*.html
             reports/pdf/
           if-no-files-found: ignore
