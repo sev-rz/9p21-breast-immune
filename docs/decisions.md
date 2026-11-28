@@ -19,3 +19,5 @@
   runs the same queries. `scripts/pilot.py` and `scripts/audit.py` moved to `notebooks/` (exploration, not in the pipeline;
   the pre-registration text is left as written). Figures, tables and `numbers.tex` now go to `results/`, not `report/`.
   Unused tools (jupyterlab, papermill, snakefmt, graphviz) removed from `pixi.toml`.
+- 2026-11-29: `reports/pdf/9p21-report.pdf` replaced by the one built by `pixi run reproduce` in a fresh clone (macOS,
+  Apple M5). Every result table matches the earlier copies to within 2e-13; headline numbers unchanged.
