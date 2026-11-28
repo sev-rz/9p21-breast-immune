@@ -1,36 +1,31 @@
-# Raw data: downloaded, never edited, recorded in metadata/ (commit what a person wrote,
-# not what a program can download or rebuild)
+# Commit what a person wrote, not what a program can download or rebuild.
+
+# Raw data (downloaded, read-only), processed data and results (rebuilt)
 data/raw/*
 data/processed/*
 results/*
-!data/raw/.gitkeep
 !data/raw/README.md
 !data/processed/README.md
 !results/README.md
-!data/processed/.gitkeep
-!results/.gitkeep
+
+# Pixi environments are rebuilt from pixi.lock
+.pixi/*
+!.pixi/config.toml
+
+# Workflow state and saved container images
+.snakemake/
+containers/*.tar.gz
+containers/*.sif
+
+# Quarto output (the PDF copy in reports/pdf/ is committed)
+/.quarto/
+reports/*.html
+reports/*.pdf
+reports/*_files/
+**/*.quarto_ipynb
 
 # Python and OS files
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-
-# Pixi environments are rebuilt from pixi.lock, never committed
-.pixi/*
-!.pixi/config.toml
-
-# Workflow state, saved images, generated report assets
-.snakemake/
-containers/*.tar.gz
-containers/*.sif
-report/
-
-/.quarto/
-**/*.quarto_ipynb
-
-# Quarto
-/.quarto/
-reports/*.html
-reports/*_files/
-**/*.quarto_ipynb

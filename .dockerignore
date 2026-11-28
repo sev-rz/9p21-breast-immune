@@ -4,6 +4,5 @@
 .git/
 data/
 results/
-report/
 .snakemake/
 *.sif

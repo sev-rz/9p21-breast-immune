@@ -1,10 +1,8 @@
-# Apptainer image of this project, made from the Docker image.
-# Build on Linux (or WSL2, or the cluster) after pushing the Docker image:
+# Apptainer image of this project, made from the local Docker image.
+# Build the Docker image first (see containers/README.md), then on Linux:
 #   apptainer build containers/9p21-breast-immune.sif containers/apptainer.def
-# Or straight from a local Docker image, without this file:
-#   apptainer build containers/9p21-breast-immune.sif docker-daemon://9p21-breast-immune:0.1.0
-Bootstrap: docker
-From: ghcr.io/sev-rz/9p21-breast-immune:0.1.0
+Bootstrap: docker-daemon
+From: 9p21-breast-immune:1.0.0
 
 %runscript
     exec /entrypoint.sh "$@"

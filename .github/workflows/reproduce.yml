@@ -14,7 +14,7 @@ on:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     steps:
       - name: Fresh clone
         uses: actions/checkout@v7
@@ -24,6 +24,9 @@ jobs:
         with:
           pixi-version: v0.83.0
           locked: true   # fail if pixi.lock does not match pixi.toml
+
+      - name: Citation file is valid
+        run: pixi exec cffconvert --validate -i CITATION.cff
 
       - name: Rebuild every result from raw data
         run: pixi run reproduce
@@ -40,7 +43,6 @@ jobs:
           name: results
           path: |
             results/
-            report/
             reports/*.html
             reports/pdf/
           if-no-files-found: ignore
@@ -48,13 +50,13 @@ jobs:
 
   container:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
     steps:
       - name: Fresh clone
         uses: actions/checkout@v7
 
       - name: Build the image from pixi.lock
-        run: docker build -f containers/Dockerfile --build-arg ENV_NAME=default -t 9p21-breast-immune:0.1.0 .
+        run: docker build -f containers/Dockerfile --build-arg ENV_NAME=default -t 9p21-breast-immune:1.0.0 .
 
       - name: Run the pipeline in the container (download steps included)
-        run: docker run --rm -v "$PWD":/work -w /work 9p21-breast-immune:0.1.0 snakemake --cores 2
+        run: docker run --rm -v "$PWD":/work -w /work 9p21-breast-immune:1.0.0 snakemake --cores 2

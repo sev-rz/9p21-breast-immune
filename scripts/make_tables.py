@@ -1,6 +1,6 @@
 import sys, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'scripts')
 import numpy as np, pandas as pd
-R='results/'; T='report/tables/'
+R='results/'; T='results/tables/'
 def f(x, d=3):
     return '--' if pd.isna(x) else f'{x:.{d}f}'.replace('-','$-$')
 def ci(b,l,h,d=3): return f'{f(b,d)} [{f(l,d)}, {f(h,d)}]'

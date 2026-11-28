@@ -15,3 +15,9 @@
   x20-x24 tables. Its numbers match the submitted report (915 tumours, R2 0.67, 9p21.3 effect 0.06, rank 104 of 756).
   `pixi run reproduce` replaces it with a PDF built entirely from a fresh run. The band-expression and whole-arm scripts
   (x20-x24, R) and `scripts/download_expression.py` are now Snakemake rules; R and tectonic (LaTeX) were added to pixi.
+- 2026-11-29: repository tidied for the capstone. `scripts/cbp.py` and `scripts/cbp2.py` removed: `scripts/download_cbioportal.py`
+  runs the same queries. `scripts/pilot.py` and `scripts/audit.py` moved to `notebooks/` (exploration, not in the pipeline;
+  the pre-registration text is left as written). Figures, tables and `numbers.tex` now go to `results/`, not `report/`.
+  Unused tools (jupyterlab, papermill, snakefmt, graphviz) removed from `pixi.toml`.
+- 2026-11-29: `reports/pdf/9p21-report.pdf` replaced by the one built by `pixi run reproduce` in a fresh clone (macOS,
+  Apple M5). Every result table matches the earlier copies to within 2e-13; headline numbers unchanged.

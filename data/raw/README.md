@@ -1,11 +1,5 @@
 # data/raw
 
-Raw data exactly as you received it.
+Raw data as downloaded. Never edit these files; fix things in code and write to `data/processed/`.
 
-- **Never edit these files.** If something needs fixing, fix it in code and
-  write the result to `data/processed/`.
-- Get the files with a script (for example `pixi run download`), not by hand,
-  so anyone can get the same files.
-- Record where each file comes from and its checksum in `metadata/`.
-- The files are not committed to Git (see `.gitignore`); the download script
-  and the checksums are.
+`pixi run download` fetches them and checks the checksums. Sources and checksums: `metadata/`. Not in Git.
