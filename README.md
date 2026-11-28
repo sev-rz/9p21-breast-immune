@@ -41,7 +41,7 @@ Measured on 2026-11-29 on an Apple M5 laptop (10 cores, 16 GB RAM), from a fresh
 | Run time of `pixi run reproduce` | 7 min (4 min 40 s of it downloading) |
 | Peak memory (largest step) | 4.5 GB |
 
-On GitHub's Linux runner the whole Reproduce job takes about 10 minutes. The genome scan (1,000 label shuffles) is the slowest analysis step; for a quick test lower `n_permutations` in `config/config.yaml`.
+On GitHub's Linux runner the Reproduce job takes 4 to 7 minutes. The genome scan (1,000 label shuffles) is the slowest analysis step; for a quick test lower `n_permutations` in `config/config.yaml`.
 
 ## Outputs
 
