@@ -15,7 +15,7 @@ authors:
     given-names: "Jenna"
 repository-code: "https://github.com/sev-rz/9p21-breast-immune"
 license: MIT
-version: 1.0.2
+version: 1.0.3
 date-released: "2026-11-29"
 keywords:
   - breast cancer
