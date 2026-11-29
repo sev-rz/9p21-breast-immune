@@ -6,8 +6,8 @@ Container recipes. The software comes from `pixi.lock`, so the container runs th
 - `apptainer.def`: the same image for HPC clusters that use Apptainer.
 
 ```bash
-docker build --platform linux/amd64 -f containers/Dockerfile -t 9p21-breast-immune:1.0.2 .
-docker run --rm -v "$PWD":/work -w /work 9p21-breast-immune:1.0.2 snakemake --cores 4
+docker build --platform linux/amd64 -f containers/Dockerfile -t 9p21-breast-immune:1.0.3 .
+docker run --rm -v "$PWD":/work -w /work 9p21-breast-immune:1.0.3 snakemake --cores 4
 apptainer build containers/9p21-breast-immune.sif containers/apptainer.def   # Linux, after docker build
 ```
 

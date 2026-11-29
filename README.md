@@ -71,7 +71,7 @@ All data are public and none are stored in this repository. `pixi run download` 
 
 Links, access date (2026-10-16) and checksums: `metadata/sources.tsv`, `metadata/checksums.sha256`, `metadata/README.md`.
 
-**Data availability.** Every input is openly available from the sources above. Code, environment and workflow are in this repository (release v1.0.2) and archived on the Zenodo sandbox (10.5072/zenodo.651477).
+**Data availability.** Every input is openly available from the sources above. Code, environment and workflow are in this repository (release v1.0.3) and archived on the Zenodo sandbox (10.5072/zenodo.651477).
 
 ## Repository contents
 
@@ -93,7 +93,11 @@ See `CITATION.cff` (on GitHub: "Cite this repository").
 
 ## License
 
-Code: MIT (`LICENSE`). Report text and figures: CC BY 4.0. The data are not ours to license and keep their providers' terms (GDC, cBioPortal, MSigDB).
+Code: MIT (`LICENSE`). Report text and figures: CC BY 4.0. The data are not ours to license and keep their providers' terms:
+
+- TCGA PanCanAtlas files from the GDC: open access, no login needed. The NIH Genomic Data Sharing policy asks users to cite the dataset and repository ([GDC policies](https://gdc.cancer.gov/access-data/data-access-policies)).
+- cBioPortal data (TCGA breast, METABRIC, CCLE): Open Database License (ODbL) unless a study states otherwise; cite the original studies ([cBioPortal FAQ](https://docs.cbioportal.org/user-guide/faq/)).
+- MSigDB C1 gene sets (v2024.1): CC BY 4.0 ([MSigDB license](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp)).
 
 ## Contact
 
