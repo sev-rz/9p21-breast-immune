@@ -23,3 +23,9 @@
   Apple M5). Every result table matches the earlier copies to within 2e-13; headline numbers unchanged.
 - 2026-11-29: Zenodo sandbox connected after v1.0.0; v1.0.1 (same code) was archived, concept DOI 10.5072/zenodo.651477.
   The sandbox DOI is in the README only, not in `CITATION.cff`: test DOIs do not resolve, so nobody should cite one.
+- 2026-12-18: final-report analyses added: `scripts/final_analysis.py` and `scripts/final_numbers.py`, Snakemake rule
+  `final_analysis` (in the default target), pixi tasks `final` and `final-report`, sources in `reports/final/`, PDFs in
+  `reports/pdf/`. The final report uses ordinary OLS errors and reads the 95% CI only (decided 2026-12-10/11 for the final
+  report; the midterm used HC3 errors and a smallest effect of interest of 0.10). Han's unadjusted HD-vs-WT comparison is
+  still computed (`results/final/han_lf.csv`) but appears in one sentence of the Discussion only. A fresh run from this
+  repository, METABRIC downloaded again, gave a `numbers.tex` byte-identical to the one the report was built from (339 macros).

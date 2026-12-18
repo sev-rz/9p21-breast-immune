@@ -5,8 +5,10 @@ title: "Immune-cold breast cancer and loss of chromosome 9p21.3"
 abstract: >-
   Does loss of 9p21.3 (CDKN2A/B, MTAP and the type-I interferon genes) make
   breast tumours immune cold? A reproducible analysis of 915 TCGA PanCanAtlas
-  breast tumours: after adjusting for purity, subtype and copy-number burden,
-  9p21.3 loss has no detectable effect on the leukocyte fraction.
+  breast tumours: after adjusting for subtype, copy-number burden and purity,
+  9p21.3 loss is not linked to a lower leukocyte fraction. A scan of all
+  chromosome arms points instead to 1q gain, which goes with a lower immune
+  share of the non-cancer cells and repeats in METABRIC.
 authors:
   - family-names: "Rakhmon-Zoda"
     given-names: "Sevinch"
@@ -15,8 +17,8 @@ authors:
     given-names: "Jenna"
 repository-code: "https://github.com/sev-rz/9p21-breast-immune"
 license: MIT
-version: 1.0.3
-date-released: "2026-11-29"
+version: 1.1.0
+date-released: "2026-12-18"
 keywords:
   - breast cancer
   - copy number

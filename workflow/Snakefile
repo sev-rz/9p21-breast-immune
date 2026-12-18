@@ -309,8 +309,30 @@ rule report_assets:
         " && python scripts/make_numbers.py"
 
 
+rule final_analysis:
+    """Analyses, figures and quoted numbers of the final report (reports/final/); METABRIC through the cBioPortal API."""
+    input:
+        PANC,
+        f"{PROC}/arm_meta.json",
+        f"{PROC}/thr.npy",
+        EXPR,
+        "results/x21_band_tests_x20.csv",
+    output:
+        "results/final/numbers.json",
+        "results/final/numbers.tex",
+        "results/final/checks_table.tex",
+        "results/final/arm_scan.csv",
+        "results/final/han_lf.csv",
+        [f"results/final/fig/{f}.pdf" for f in ("fig1_breast_9p21", "fig2_controls", "fig3_dosage", "fig4_arm_scan", "fig5_1q")],
+    log:
+        "results/logs/final_analysis.log",
+    shell:
+        "(python scripts/final_analysis.py && python scripts/final_numbers.py) > {log} 2>&1"
+
+
 rule all:
     default_target: True
     input:
         ANALYSIS,
         rules.report_assets.output,
+        rules.final_analysis.output,

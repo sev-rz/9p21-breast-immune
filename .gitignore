@@ -22,6 +22,9 @@ containers/*.sif
 reports/*.html
 reports/*.pdf
 reports/*_files/
+reports/final/*.pdf
+reports/final/*.log
+reports/final/*_pages/
 **/*.quarto_ipynb
 
 # Python and OS files
