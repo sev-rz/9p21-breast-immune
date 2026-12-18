@@ -29,3 +29,6 @@
   report; the midterm used HC3 errors and a smallest effect of interest of 0.10). Han's unadjusted HD-vs-WT comparison is
   still computed (`results/final/han_lf.csv`) but appears in one sentence of the Discussion only. A fresh run from this
   repository, METABRIC downloaded again, gave a `numbers.tex` byte-identical to the one the report was built from (339 macros).
+- 2026-12-18: the pinned checksum of `data/raw/cbp_clinical.csv` is updated. The cBioPortal API now prints some numbers in
+  another format (`8.0E-4` as `0.0008`, `0.534` as `0.5340`), which changed the file bytes in 118 rows. The content is the
+  same: 1,084 samples, 18 columns, 0 changed values after parsing. The PAM50 table `cbp_patient.csv` is unchanged.
