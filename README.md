@@ -17,9 +17,8 @@ Authors: Sevinch Rakhmon-Zoda (ORCID [0009-0009-5944-4320](https://orcid.org/000
 
 | File | Content |
 |---|---|
-| `reports/pdf/final_report.pdf` | Final report, single-column layout with title page |
-| `reports/pdf/final_article.pdf` | The same final report in a two-column journal layout |
-| `reports/final/` | LaTeX sources of both (shared text in `body.tex`) |
+| `reports/pdf/final_report.pdf` | Final report (two-column article layout) |
+| `reports/final/` | LaTeX sources of the final report (`final_report.tex`, text in `body.tex`) |
 | `reports/pdf/Midterm_Project_Report_Sevinch_Jenna.pdf` | Submitted midterm report |
 | `reports/pdf/9p21-report.pdf` | Midterm analysis report rendered by Quarto (`reports/9p21-report.qmd`) |
 
@@ -34,10 +33,10 @@ git clone https://github.com/sev-rz/9p21-breast-immune.git
 cd 9p21-breast-immune
 pixi install --locked     # exact software versions from pixi.lock
 pixi run reproduce        # download data, check checksums, run every analysis, render the midterm report
-pixi run final-report     # build both PDFs of the final report into reports/pdf/
+pixi run final-report     # build the final report PDF into reports/pdf/
 ```
 
-`pixi run final` runs only the final-report analyses (and whatever pipeline steps they need) and writes `results/final/`. A script inserts every number of the final report from `results/final/numbers.json`, so no number is typed by hand. The two-column layout uses macOS system fonts (Charter, Avenir Next, Menlo); on Linux build `final_report.tex` only.
+`pixi run final` runs only the final-report analyses (and whatever pipeline steps they need) and writes `results/final/`. A script inserts every number of the final report from `results/final/numbers.json`, so no number is typed by hand. The report uses the fonts Charter, Avenir Next, Menlo and STIX Two Math, which macOS provides; on another system install them first.
 
 The Reproduce GitHub Action runs the same commands on a fresh machine on every push. Other tasks: `pixi run download` (data only), `pixi run run-snakemake` (pipeline only), `pixi task list` (all). A container of the same environment: `containers/README.md`.
 

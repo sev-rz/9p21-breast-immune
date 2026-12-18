@@ -1,5 +1,4 @@
-% Shared text of the final report. Input by final_report.tex (single column) and final_article.tex (two columns).
-% Each wrapper defines: widefigure, widetable (full-width floats) and \smallfigwidth.
+% Text of the final report, input by final_report.tex, which defines widefigure, widetable (full-width floats) and \smallfigwidth.
 
 %=====================================================================
 \section{Introduction}
@@ -7,7 +6,7 @@ The region 9p21.3 on chromosome 9 holds the tumour suppressors CDKN2A and CDKN2B
 
 Two other factors lower the immune share of a sample. The first is purity. Our immune measure, the leukocyte fraction (LF), is the share of all cells in the sample that are immune cells, so a sample with more cancer cells has less room for them [5]. The second is genome damage. Tumours with many copy-number changes hold fewer immune cells [6, 7], and 9p21.3 loss is more common in such tumours. A tumour with 9p21.3 loss could therefore look cold for either reason. Most studies of 9p21.3 compare groups of tumours directly, as Han et al.\ did with Wilcoxon tests and no purity term [1]. The stronger designs put genome damage into the model and correct for purity [2, 4], or include purity as a covariate [8]. We follow this stronger direction.
 
-Our midterm report fitted this model and found no effect of 9p21.3 loss in breast. Prof.\ Yanding Zhao then suggested two directions. First, he suggested that we re-read the key papers for gaps. This showed that Han et al.\ had not adjusted for purity, and that two studies had linked gain of chromosome arm 1q to immune-poor tumours [9, 10]. Second, he suggested that we look at the whole genome with the chromosome-band gene sets of MSigDB (collection C1) and the BASE expression score, which his group had used in neuroblastoma [11]. He shared his R code for BASE, which we adapted. This gave us the genome-wide arm scan and the check that copy-number changes alter gene expression (\cref{sec:scan,sec:dose}).
+Our midterm report fitted this model and found no effect of 9p21.3 loss in breast. Prof.\ Yanding Zhao then suggested two directions. First, he suggested that we re-read the key papers for gaps. This showed that Han et al.\ had not adjusted for purity, and that two studies had linked gain of chromosome arm 1q to immune-poor tumours [9, 10]. Second, he suggested that we look at the whole genome with the chromosome-band gene sets of MSigDB (collection C1) and the BASE expression score, which his group had used in neuroblastoma [11]. He shared his R code for BASE, which we adapted for the arm scan and the dosage check (\cref{sec:scan,sec:dose}).
 
 This report answers two questions. First, does 9p21.3 loss lower the immune share of breast tumours once purity, genome damage and subtype are held fixed? Second, if it does not, which chromosome change does, and does it repeat in an independent cohort?
 
@@ -106,7 +105,7 @@ Model & n & Effect & 95\% CI low & 95\% CI high & p \\
 Deep deletion alone gives \chkHDB{} (\chkHDCI{}; \cref{tab:checks}). The interval is wide because only \nHD{} tumours carry it, but it allows a drop of at most 0.040, so even Han's strongest form of loss is not cold in breast. Within subtypes no estimate is significantly negative, and the effect does not differ between subtypes ($p = \interP$, \cref{fig:breast}c). In Luminal B, the subtype with the most loss, the estimate is negative but imprecise (\subLumBB{}, 95\% CI \subLumBCI{}), so a drop there is not excluded.
 
 \subsection{The model finds the cold effect where it is expected}
-In head and neck cancer the adjusted effect is \pcHNSCAdjB{} (95\% CI \pcHNSCAdjCI{}), and in melanoma \pcSKCMAdjB{} (\pcSKCMAdjCI{}; \cref{fig:pc}). So our method can detect a cold effect, and the breast result is not a blind spot. Adjustment shrinks the raw effect by more than half in both cancers (from \pcHNSCRawB{} and \pcSKCMRawB{}), so unadjusted comparisons overstate it. In both, one-copy loss alone is cold (\splHNSCOneB{} and \splSKCMOneB{}), while in breast deep deletion (\splBRCAHDB{}) and one-copy loss (\splBRCAOneB{}) both point warm. The rarity of deep deletion in breast therefore does not explain the breast result.
+In head and neck cancer the adjusted effect is \pcHNSCAdjB{} (95\% CI \pcHNSCAdjCI{}), and in melanoma \pcSKCMAdjB{} (\pcSKCMAdjCI{}; \cref{fig:pc}). So our method can detect a cold effect, and the breast null is not a blind spot. Adjustment shrinks the raw effect by more than half in both cancers (from \pcHNSCRawB{} and \pcSKCMRawB{}), so unadjusted comparisons overstate it. In both, one-copy loss alone is cold (\splHNSCOneB{} and \splSKCMOneB{}), while in breast deep deletion (\splBRCAHDB{}) and one-copy loss (\splBRCAOneB{}) both point warm. So the rarity of deep deletion in breast does not explain the result.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\smallfigwidth]{fig2_controls.pdf}
@@ -116,7 +115,7 @@ In head and neck cancer the adjusted effect is \pcHNSCAdjB{} (95\% CI \pcHNSCAdj
 \subsection{Of all chromosome arms, only 1q gain goes with fewer immune cells}\label{sec:scan}
 Of the \scanTests{} arm tests, one passes BH: 1q gain, at \scanOneqB{} logit per 10\% of the arm gained (95\% CI \scanOneqCI{}, \scanOneqQ{}; \cref{fig:scan}). The next test has $q = \scanSecondQ$, and 9p loss sits in the middle ($t = \scanNinepT$). This answers the first half of our second question: in breast, the arm-level change linked to fewer immune cells is 1q gain, not 9p21.3 loss.
 
-\begin{widefigure}
+\begin{widefigure}[p]
 \includegraphics[width=\linewidth]{fig4_arm_scan.pdf}
 \caption{Only 1q gain passes the false-discovery threshold. Each bar is the $t$ statistic of one arm and direction, with subtype, purity and the burden outside the arm in the model, a ranked form of the genome-wide maps of Siemers et al.\ [8]. Dashed lines: the BH threshold for the top-ranked test ($|t| = \scanTcut$).}\label{fig:scan}
 \end{widefigure}
@@ -124,7 +123,7 @@ Of the \scanTests{} arm tests, one passes BH: 1q gain, at \scanOneqB{} logit per
 \subsection{Copy-number calls change gene expression}\label{sec:dose}
 Deep deletion lowers CDKN2A RNA from \cisCDKNTwoAWT{} to \cisCDKNTwoAHD{} $\log_2$ units, a fourfold drop, and MTAP from \cisMTAPWT{} to \cisMTAPHD{} (\cref{fig:dose}a). One-copy loss barely changes either gene. Across \bandN{} bands, band expression rises with band copy number (median Spearman \bandMed), including 9p21 (\bandNinep) and the 1q bands (\bandOneqMin{} to \bandOneqMax; \cref{fig:dose}b). So the copy-number changes we test have real effects on the genes they cover.
 
-\begin{widefigure}
+\begin{widefigure}[p]
 \includegraphics[width=\linewidth]{fig3_dosage.pdf}
 \caption{Copy number changes expression. (a) CDKN2A and MTAP RNA by the gene's own call, the breast version of the expression panel of Han et al.\ [1]. (b) Correlation of band expression score with band copy number across \bandN{} bands; blue line, 9p21; orange lines, 1q bands.}\label{fig:dose}
 \end{widefigure}
@@ -134,27 +133,27 @@ Deep deletion lowers CDKN2A RNA from \cisCDKNTwoAWT{} to \cisCDKNTwoAHD{} $\log_
 
 In METABRIC, \mbOneq{} of \mbN{} tumours carry 1q gain. It goes with lower PTPRC (\mbPTPRCOneqB{}, 95\% CI \mbPTPRCOneqCI{}), cytolytic score (\mbCYTOneqB{}, \mbCYTOneqCI{}) and CD8A (\mbCDEightAOneqB{}, \mbCDEightAOneqCI{}), with subtype, burden, 16q loss and cellularity held fixed (\cref{fig:oneq}b). 9p21.3 loss goes with none of the three. The 1q result thus repeats in a second cohort with a different expression platform and a different purity measure.
 
-\begin{widefigure}
+\begin{widefigure}[p]
 \includegraphics[width=\linewidth]{fig5_1q.pdf}
 \caption{1q gain goes with fewer immune cells in two cohorts. (a) TCGA: effect of 1q gain on logit(LF) as covariates are added, and on the immune share of non-cancer cells (blue). (b) METABRIC: effect of 1q gain (blue) and 9p21.3 loss (orange) on three immune genes.}\label{fig:oneq}
 \end{widefigure}
 
 %=====================================================================
 \section{Discussion}
-Our results answer both questions. 9p21.3 loss does not make breast tumours cold, and three results support this. The adjusted effect is small and positive, and its interval allows at most a very small drop. The result holds for deep deletion alone and in every subtype test. And the same model finds the cold effect in head and neck cancer and melanoma, so it is able to see one. Han's own unadjusted comparison of deep deletion against wild type, run on LF, also found lower LF in \hanSigLower{} of his 12 cancer types but not in breast, where deep-deletion tumours had a higher median LF (\hanBRCAmedHD\% against \hanBRCAmedWT\%).
+Our results answer both questions. 9p21.3 loss does not make breast tumours cold, and three results support this. The adjusted effect is small and positive, and its interval allows at most a very small drop. The result holds for deep deletion alone and in every subtype test. And the same model finds the cold effect in head and neck cancer and melanoma. Han's own unadjusted test of deep deletion against wild type, run on LF, found lower LF in \hanSigLower{} of his 12 cancer types but not in breast, where deep-deletion tumours had higher median LF (\hanBRCAmedHD\% against \hanBRCAmedWT\%).
 
-We cannot explain why breast differs. Deep deletion is rare in breast, but in breast both deep deletion and one-copy loss point warm, while in head and neck cancer and melanoma one-copy loss alone is cold. In those two cancers, adjustment for purity and burden removed more than half of the effect. Studies that compare groups without these covariates are therefore likely to overstate the link between 9p21.3 loss and cold tumours.
+We cannot explain why breast differs. Deep deletion is rare in breast, but there both forms of loss point warm, while in head and neck cancer and melanoma one-copy loss alone is cold. Because adjustment removed more than half of the effect in those two cancers, unadjusted group comparisons are likely to overstate the link between 9p21.3 loss and cold tumours.
 
-1q gain is the change that the breast data point to, again with three results behind it: it is the only arm that passes the scan, it goes with fewer immune cells among the non-cancer cells, and it repeats in METABRIC. This agrees with Thomas et al., who found that genes amplified in poorly infiltrated breast tumours with high mutational burden cluster on 1q [9]. In lung cancer, Alessi et al.\ found 1q gain more often in tumours that did not respond to checkpoint therapy, but not independently of overall genome damage [10]. Our scan holds the damage outside 1q fixed, and 1q gain remains. The effect is modest, and 1q carries hundreds of genes, so our data cannot name the gene or genes that act.
+1q gain is the change that the breast data point to, again with three results behind it: it is the only arm that passes the scan, it goes with fewer immune cells among the non-cancer cells, and it repeats in METABRIC. This agrees with Thomas et al., who found that genes amplified in poorly infiltrated breast tumours with high mutational burden cluster on 1q [9]. In lung cancer, Alessi et al.\ found 1q gain more often in tumours that did not respond to checkpoint therapy, but not independently of overall genome damage [10]. Our scan holds the damage outside 1q fixed, and 1q gain remains. The effect is modest, and our data cannot name which of the hundreds of 1q genes act.
 
 The study has limits. It is observational, so a hidden factor that moves with 1q gain and immune cells could explain the link. ABSOLUTE purity is estimated from the same copy-number data as the exposure. LF and purity come from different assays and add to more than 1 in \nImp{} tumours. Estimates within subtypes are imprecise, and the METABRIC calls rest on sampled genes.
 
-Future work should find which of the hundreds of 1q genes act, for example with focal 1q gains or single-cell expression, and test whether 1q gain predicts response to checkpoint therapy in breast cancer, as Alessi et al.\ asked in lung cancer [10]. A purity measure that does not come from copy number, such as pathologist-scored cellularity, would remove the shared source of exposure and purity.
+Future work should find which 1q genes act, for example with focal 1q gains or single-cell expression, and test whether 1q gain predicts response to checkpoint therapy in breast cancer, as Alessi et al.\ asked in lung cancer [10]. A purity measure that does not come from copy number, such as pathologist-scored cellularity, would remove the shared source of exposure and purity.
 
-\subsection{What we learned and what we would do differently}
-The main lesson is that the covariates decide the answer. The positive controls showed this, and in breast the burden term alone moved the estimate from \ladMOneB{} to \ladMTwoB{}. We also learned that a null result means little without a positive control and a reading of the whole confidence interval. Re-reading the key papers proved as useful as new analysis, because it exposed the missing purity adjustment in Han et al.\ and led us to 1q.
+\subsection{What we learned and would do differently}
+The main lesson is that the covariates decide the answer. The positive controls showed this, and in breast the burden term alone moved the estimate from \ladMOneB{} to \ladMTwoB{}. We also learned that a null result means little without a positive control and a reading of the whole confidence interval. Re-reading the key papers was as useful as new analysis. It exposed Han's missing purity adjustment and led us to 1q.
 
-We would do three things differently. We would fix the whole analysis plan before the first fit. Our midterm plan used robust (HC3) errors and a smallest effect of interest of 0.10 logit, and we changed to ordinary errors and the 95\% CI after seeing the data, although the conclusion holds under both (HC3 95\% CI \hcCI{}). We would plan the METABRIC test of 1q before the scan that found it, since that test is the real confirmation. And we would use the full METABRIC copy-number table instead of sampled genes.
+We would do three things differently. We would fix the analysis plan before the first fit. Our midterm plan used robust (HC3) errors and a smallest effect of interest of 0.10 logit, and we moved to ordinary errors and the 95\% CI after seeing the data, though the conclusion holds under both (HC3 95\% CI \hcCI{}). We would plan the METABRIC test of 1q before the scan, and use all METABRIC genes instead of a sample.
 
 %=====================================================================
 \section{Conclusion}

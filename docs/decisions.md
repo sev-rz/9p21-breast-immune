@@ -32,3 +32,5 @@
 - 2026-12-18: the pinned checksum of `data/raw/cbp_clinical.csv` is updated. The cBioPortal API now prints some numbers in
   another format (`8.0E-4` as `0.0008`, `0.534` as `0.5340`), which changed the file bytes in 118 rows. The content is the
   same: 1,084 samples, 18 columns, 0 changed values after parsing. The PAM50 table `cbp_patient.csv` is unchanged.
+- 2026-12-18: the final report keeps one layout, the two-column article (`reports/final/final_report.tex`,
+  `reports/pdf/final_report.pdf`). The single-column version with a title page was removed. Midterm files are unchanged.

@@ -33,6 +33,6 @@ run-snakemake = { cmd = "snakemake --cores 4", description = "Run the whole pipe
 report = { cmd = "quarto render reports/9p21-report.qmd", depends-on = ["run-snakemake"], description = "Render the Quarto report (HTML and LaTeX PDF)" }
 report-pdf = { cmd = "mkdir -p reports/pdf && mv reports/9p21-report.pdf reports/pdf/9p21-report.pdf", depends-on = ["report"], description = "Put the PDF of the report in reports/pdf/" }
 final = { cmd = "snakemake --cores 4 final_analysis", description = "Run the analyses of the final report (writes results/final/)" }
-final-report = { cmd = "tectonic -o ../pdf final_report.tex && tectonic -o ../pdf final_article.tex", cwd = "reports/final", depends-on = ["final"], description = "Build both PDFs of the final report into reports/pdf/" }
+final-report = { cmd = "tectonic -o ../pdf final_report.tex", cwd = "reports/final", depends-on = ["final"], description = "Build the final report PDF into reports/pdf/" }
 # `reproduce` rebuilds every result from the raw data with one command.
 reproduce = [{ task = "report-pdf" }]

@@ -1,61 +1,47 @@
-% CBIO 7102 final report, single-column layout with title page. Text: body.tex; numbers: results/final/numbers.tex (pixi run final).
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{fontspec}
-\usepackage{microtype}
+% CBIO 7102 final report, two-column journal layout. Text: body.tex; numbers: results/final/numbers.tex (pixi run final).
+% Fonts (Charter, Avenir Next, Menlo, STIX Two Math) are the macOS system fonts named in style_article.tex.
+\documentclass[10pt,twocolumn]{article}
+\usepackage{polyglossia}
+\setdefaultlanguage[variant=british]{english}
+\usepackage{amsmath}
+\input{style_article}
 \usepackage{newunicodechar}
 \newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{±}{\ensuremath{\pm}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{→}{\ensuremath{\rightarrow}}\newunicodechar{−}{\ensuremath{-}}
-\usepackage[parfill]{parskip}
-\setlength{\parskip}{0.45\baselineskip}
-\usepackage{titlesec}
-\titleformat*{\section}{\large\bfseries}
-\titleformat*{\subsection}{\normalsize\bfseries}
-\titlespacing*{\section}{0pt}{1.0\baselineskip}{0.3\baselineskip}
-\titlespacing*{\subsection}{0pt}{0.7\baselineskip}{0.2\baselineskip}
-\usepackage{enumitem}
-\setlist{nosep, leftmargin=1.3em}
-\usepackage{graphicx,float}
-\graphicspath{{../../results/final/fig/}{./}}
-\usepackage{booktabs,tabularx,array}
-\usepackage[labelfont=bf,font=small,skip=4pt]{caption}
-\captionsetup[table]{position=top}
-\usepackage{amsmath,amssymb}
-\usepackage{xcolor}
-\definecolor{linkblue}{HTML}{1F4E9A}
-\usepackage[colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 \makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\graphicspath{{../../results/final/fig/}{./}}
 \input{../../results/final/numbers.tex}
-\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
-\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
-\newenvironment{widefigure}{\begin{figure}[!htbp]\centering}{\end{figure}}
-\newenvironment{widetable}{\begin{table}[!htbp]\centering}{\end{table}}
-\newcommand{\smallfigwidth}{0.58\linewidth}
+\newcommand{\HeadLeft}{Rakhmon-Zoda and Khanfar}
+\newcommand{\HeadRight}{Immune-cold breast cancer: 9p21.3 loss or 1q gain}
+\newenvironment{widefigure}[1][!t]{\begin{figure*}[#1]\centering}{\end{figure*}}
+\newenvironment{widetable}{\begin{table*}[!t]\centering}{\end{table*}}
+\newcommand{\smallfigwidth}{\linewidth}
+\widowpenalty=10000\clubpenalty=10000
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.85}
 
 \begin{document}
-\begin{titlepage}
-\centering
-\vspace*{-1.2cm}
-\includegraphics[width=0.78\linewidth]{mbzuai_logo.png}\par
-\vspace{4.2cm}
-{\Large\bfseries CBIO7102}\par\vspace{1.4em}
-{\Large\bfseries Final Project Report}\par\vspace{0.6em}
-{\LARGE Immune-Cold Breast Cancer:}\par\vspace{0.4em}
-{\LARGE 9p21.3 Loss or 1q Gain}\par\vspace{1.4em}
-{\Large\bfseries Fall 2026}\par
-\vspace{3.6cm}
-{\large Team Members:}\par\vspace{1.2em}
-{\large Sevinch Rakhmon-Zoda}\par\vspace{0.4em}
-{\large Jenna Khanfar}\par
-\end{titlepage}
+\twocolumn[{%
+\thispagestyle{firstpage}
+\banner{RESEARCH ARTICLE \textperiodcentered{} CANCER GENOMICS}{CBIO 7102 \textperiodcentered{} Final project report \textperiodcentered{} Fall 2026}
+{\centering\sffamily\bfseries\fontsize{17}{21}\selectfont Immune-cold breast cancer: 9p21.3 loss or 1q gain?\par}
+\vspace{8pt}
+{\centering\sffamily\normalsize Sevinch Rakhmon-Zoda\textsuperscript{1} and Jenna Khanfar\textsuperscript{1}\par}
+\vspace{2pt}
+{\centering\sffamily\footnotesize\color{rulegrey}\textsuperscript{1}Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, United Arab Emirates\par}
+\vspace{9pt}
+\begin{abstractbox}
+\abshead{Abstract.} \input{abstract.tex}
 
-\section*{Abstract}
-\input{abstract.tex}
+\vspace{3pt}
+{\sffamily\footnotesize\textbf{Keywords:} breast cancer; 9p21.3; CDKN2A; chromosome 1q gain; leukocyte fraction; tumour purity; copy number; TCGA; METABRIC}
+\end{abstractbox}
+\vspace{10pt}
+}]
 
 \input{body.tex}
 
 \section*{References}
-\small\raggedright
+{\footnotesize\raggedright
 \input{references.tex}
-\normalsize
+}
 \end{document}
